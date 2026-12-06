@@ -2,9 +2,10 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.const import CONF_NAME
 from homeassistant.core import callback
+from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig
 from .const import *
 def schema(v,hass,name):
- d={vol.Required("latitude",default=v.get("latitude",hass.config.latitude)):vol.All(vol.Coerce(float),vol.Range(min=-90,max=90)),vol.Required("longitude",default=v.get("longitude",hass.config.longitude)):vol.All(vol.Coerce(float),vol.Range(min=-180,max=180)),vol.Required(CONF_MODEL,default=v.get(CONF_MODEL,"auto")):vol.In(MODELS),vol.Required(CONF_ADVANCED_GROUPS,default=v.get(CONF_ADVANCED_GROUPS,[])):[vol.In(GROUPS)],vol.Required(CONF_FORECAST_DAYS,default=v.get(CONF_FORECAST_DAYS,7)):vol.All(vol.Coerce(int),vol.Range(min=1,max=16)),vol.Required(CONF_HOURLY_HOURS,default=v.get(CONF_HOURLY_HOURS,168)):vol.All(vol.Coerce(int),vol.Range(min=12,max=384)),vol.Required(CONF_SCAN_INTERVAL,default=v.get(CONF_SCAN_INTERVAL,15)):vol.All(vol.Coerce(int),vol.Range(min=5,max=120))}
+ d={vol.Required("latitude",default=v.get("latitude",hass.config.latitude)):vol.All(vol.Coerce(float),vol.Range(min=-90,max=90)),vol.Required("longitude",default=v.get("longitude",hass.config.longitude)):vol.All(vol.Coerce(float),vol.Range(min=-180,max=180)),vol.Required(CONF_MODEL,default=v.get(CONF_MODEL,"auto")):SelectSelector(SelectSelectorConfig(options=list(MODELS), translation_key="weather_model")),vol.Required(CONF_ADVANCED_GROUPS,default=v.get(CONF_ADVANCED_GROUPS,[])):SelectSelector(SelectSelectorConfig(options=list(GROUPS), multiple=True, translation_key="advanced_groups")),vol.Required(CONF_FORECAST_DAYS,default=v.get(CONF_FORECAST_DAYS,7)):vol.All(vol.Coerce(int),vol.Range(min=1,max=16)),vol.Required(CONF_HOURLY_HOURS,default=v.get(CONF_HOURLY_HOURS,168)):vol.All(vol.Coerce(int),vol.Range(min=12,max=384)),vol.Required(CONF_SCAN_INTERVAL,default=v.get(CONF_SCAN_INTERVAL,15)):vol.All(vol.Coerce(int),vol.Range(min=5,max=120))}
  return vol.Schema({vol.Required(CONF_NAME,default="Open-Meteo Weather"):str,**d} if name else d)
 class Flow(config_entries.ConfigFlow,domain=DOMAIN):
  VERSION=2

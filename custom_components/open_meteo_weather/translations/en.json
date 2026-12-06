@@ -32,5 +32,26 @@
         }
       }
     }
+  },
+  "selector": {
+    "weather_model": {
+      "options": {
+        "auto": "Automatic / Best Match",
+        "metno_seamless": "MET Norway Seamless",
+        "icon_seamless": "DWD ICON Seamless",
+        "ecmwf_ifs025": "ECMWF IFS",
+        "gfs_seamless": "NOAA GFS Seamless"
+      }
+    },
+    "advanced_groups": {
+      "options": {
+        "severe": "Severe weather",
+        "atmospheric": "Atmospheric parameters",
+        "comfort": "Thermal comfort",
+        "aviation": "Aviation parameters",
+        "snow": "Snow and snow depth",
+        "daily_summary": "Daily summary"
+      }
+    }
   }
 }

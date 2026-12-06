@@ -1,5 +1,5 @@
 import asyncio,logging
-from datetime import timedelta
+from datetime import datetime, timedelta
 from time import monotonic
 import async_timeout
 from aiohttp import ClientError
@@ -14,11 +14,28 @@ class Coordinator(DataUpdateCoordinator):
   self.entry=entry;self.store=Store(hass,1,f"{DOMAIN}.cache.{entry.entry_id}");self.last_success=None;self.last_error=None;self.response_time_ms=None;self.using_stale_data=False;self.cache_saved_at=None
   super().__init__(hass,_LOGGER,name=DOMAIN,update_interval=timedelta(minutes=entry.options.get(CONF_SCAN_INTERVAL,entry.data.get(CONF_SCAN_INTERVAL,DEFAULT_SCAN_INTERVAL))),always_update=False)
  def index(self):
-  h=self.data.get("hourly",{});times=h.get("time",[]);now=self.data.get("current",{}).get("time");return times.index(now) if now in times else 0
+  # Current and hourly timestamps use the same local API timezone.
+  data=self.data or {}
+  times=data.get("hourly",{}).get("time",[])
+  now=data.get("current",{}).get("time")
+  if not isinstance(now,str):return None
+  try:
+   hour=datetime.fromisoformat(now).replace(minute=0,second=0,microsecond=0)
+  except ValueError:
+   return None
+  for i,t in enumerate(times):
+   if not isinstance(t,str):continue
+   try:
+    if datetime.fromisoformat(t)==hour:return i
+   except ValueError:
+    continue
+  return None
  def value(self,key):
-  cur=self.data.get("current",{})
+  data=self.data or {}
+  cur=data.get("current",{})
   if key in cur:return cur[key]
-  vals=self.data.get("hourly",{}).get(key,[]);i=self.index();return vals[i] if i<len(vals) else None
+  vals=data.get("hourly",{}).get(key,[]);i=self.index()
+  return vals[i] if i is not None and i<len(vals) else None
  async def _async_update_data(self):
   groups=self.entry.options.get(CONF_ADVANCED_GROUPS,self.entry.data.get(CONF_ADVANCED_GROUPS,[]));extra=[v for g in groups for v in GROUPS.get(g,())];get=lambda k,d:self.entry.options.get(k,self.entry.data.get(k,d))
   params={"latitude":get("latitude",None),"longitude":get("longitude",None),"current":",".join(CURRENT),"hourly":",".join((*HOURLY,*extra)),"daily":",".join(DAILY),"timezone":"auto","forecast_days":get(CONF_FORECAST_DAYS,DEFAULT_FORECAST_DAYS),"forecast_hours":get(CONF_HOURLY_HOURS,DEFAULT_HOURLY_HOURS)};model=get(CONF_MODEL,"auto")

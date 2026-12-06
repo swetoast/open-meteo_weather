@@ -1,0 +1,57 @@
+{
+  "title": "Open-Meteo Weather",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dodaj Open-Meteo Weather",
+        "data": {
+          "name": "Nazwa",
+          "latitude": "Szerokość geograficzna",
+          "longitude": "Długość geograficzna",
+          "model": "Model pogodowy",
+          "advanced_groups": "Dodatkowe grupy czujników",
+          "forecast_days": "Liczba dni prognozy",
+          "hourly_hours": "Liczba godzin prognozy",
+          "scan_interval": "Interwał aktualizacji (minuty)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje Open-Meteo Weather",
+        "data": {
+          "latitude": "Szerokość geograficzna",
+          "longitude": "Długość geograficzna",
+          "model": "Model pogodowy",
+          "advanced_groups": "Dodatkowe grupy czujników",
+          "forecast_days": "Liczba dni prognozy",
+          "hourly_hours": "Liczba godzin prognozy",
+          "scan_interval": "Interwał aktualizacji (minuty)"
+        }
+      }
+    }
+  },
+  "selector": {
+    "weather_model": {
+      "options": {
+        "auto": "Automatyczny – najlepsze dopasowanie",
+        "metno_seamless": "MET Norway Seamless",
+        "icon_seamless": "DWD ICON Seamless",
+        "ecmwf_ifs025": "ECMWF IFS",
+        "gfs_seamless": "NOAA GFS Seamless"
+      }
+    },
+    "advanced_groups": {
+      "options": {
+        "severe": "Gwałtowne zjawiska pogodowe",
+        "atmospheric": "Parametry atmosferyczne",
+        "comfort": "Komfort cieplny",
+        "aviation": "Parametry lotnicze",
+        "snow": "Śnieg i pokrywa śnieżna",
+        "daily_summary": "Podsumowanie dobowe"
+      }
+    }
+  }
+}
